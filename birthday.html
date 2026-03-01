@@ -2,170 +2,159 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>احبك يا فقية</title>
     <style>
-        body {
-    margin: 0;
-    padding: 0;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(circle, #4a0000, #200000);
-    overflow: hidden;
-    /* إضافة هذا السطر لضمان عدم وجود إزاحة */
-    position: fixed; 
-}
+        /* إعدادات الشاشة الكاملة للأيفون */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            /* حل مشكلة الارتفاع في سفاري */
+            height: -webkit-fill-available; 
+            background: #200000 !important; /* لون احتياطي */
+            background: radial-gradient(circle, #4a0000, #200000) no-repeat center center fixed !important;
+            background-size: cover;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+        }
 
-.heart-container {
-    position: relative;
-    /* تحديد عرض وارتفاع ثابت لضمان التمركز */
-    width: 300px;
-    height: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    /* أهم سطرين لحل مشكلة الميلان في الآيفون */
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    position: absolute;
-}
+        /* حاوية القلب المركزية */
+        .heart-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
 
-        /* تأثير الـ Glow Pulse (الهالة الضوئية) */
         .glow-pulse {
             position: absolute;
-            width: 400px;
-            height: 400px;
+            width: 300px;
+            height: 300px;
             background: radial-gradient(circle, rgba(255, 75, 43, 0.3) 0%, transparent 70%);
             border-radius: 50%;
             animation: ambientGlow 4s infinite ease-in-out;
-            pointer-events: none; /* عشان ما تعيق الضغط على القلب */
+            pointer-events: none;
             z-index: -1;
         }
 
         @keyframes ambientGlow {
             0%, 100% { transform: scale(1); opacity: 0.4; }
-            50% { transform: scale(1.6); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 0.8; }
         }
 
-        /* تصميم القلب المتناسق */
         .heart-box {
             position: relative;
-            width: 150px;
-            height: 150px;
+            width: 120px;
+            height: 120px;
             cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
         .heart-shape {
             position: absolute;
-            width: 150px;
-            height: 150px;
+            width: 120px;
+            height: 120px;
             background-color: #aa2e18;
             transform: rotate(-45deg);
             box-shadow: 0 0 40px rgba(255, 75, 43, 0.6);
-            border-radius: 0 0 10px 10px;
+            border-radius: 0 0 5px 5px;
         }
+
         .heart-shape::before, .heart-shape::after {
             content: "";
             position: absolute;
-            width: 150px;
-            height: 150px;
+            width: 120px;
+            height: 120px;
             background-color: #aa2e18;
             border-radius: 50%;
         }
-        .heart-shape::before { top: -75px; left: 0; }
-        .heart-shape::after { left: 75px; top: 0; }
+        .heart-shape::before { top: -60px; left: 0; }
+        .heart-shape::after { left: 60px; top: 0; }
 
-        .pulse {
-            animation: pulseAnim 1.5s infinite ease-in-out;
-        }
+        .pulse { animation: pulseAnim 1.5s infinite ease-in-out; }
         @keyframes pulseAnim {
             0%, 100% { transform: scale(1) rotate(-45deg); }
             50% { transform: scale(1.1) rotate(-45deg); }
         }
 
-        .shake {
-            animation: shakeAnim 0.3s ease-in-out !important;
-        }
+        .shake { animation: shakeAnim 0.3s ease-in-out !important; }
         @keyframes shakeAnim {
             0%, 100% { transform: rotate(-45deg) scale(1); }
             50% { transform: rotate(-45deg) scale(1.2) translateX(5px); }
         }
 
-        .explode {
-            animation: explodeAnim 0.8s forwards ease-out;
-        }
+        .explode { animation: explodeAnim 0.8s forwards ease-out; }
         @keyframes explodeAnim {
             0% { transform: scale(1) rotate(-45deg); opacity: 1; }
-            100% { transform: scale(5) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(6); opacity: 0; }
         }
 
-        /* الرسالة النهائية */
+        /* رسالة المفاجأة */
         #final-message {
-            position: absolute;
+            position: relative;
             width: 85%;
-            max-width: 550px;
-            background: rgba(255, 255, 255, 0.98);
-            padding: 50px 30px;
-            border-radius: 24px;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 20px;
             text-align: center;
             display: none;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
             z-index: 100;
             opacity: 0;
             transform: scale(0.9);
-            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.6s ease-out;
         }
-        #final-message.show {
-            display: block;
-            opacity: 1;
-            transform: scale(1);
-        }
+        #final-message.show { display: block; opacity: 1; transform: scale(1); }
 
-        /* التوقيع السفلي باللون الذهبي المطفي */
+        /* التوقيع السفلي - تم توحيد الكود */
         .footer-credit {
             position: absolute;
             bottom: 30px;
-            color: #f02f2f;
-            font-size: 13px;
-            font-weight: 500;
+            width: 100%;
+            text-align: center;
+            color: #ff4b2b;
+            font-size: 11px;
+            font-weight: bold;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             z-index: 5;
-            opacity: 0.8;
-            pointer-events: none;
+            opacity: 0.7;
         }
 
         .music-toggle {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 25px;
+            left: 20px; /* جهة اليسار لأن الاتجاه RTL */
             background: rgba(255, 255, 255, 0.1);
-            color: #d4af37;
-            border: 1px solid #d4af37;
-            padding: 8px 12px;
-            border-radius: 50px;
+            color: #fff;
+            border: 1px solid #ff4b2b;
+            padding: 6px 12px;
+            border-radius: 20px;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
             z-index: 1000;
         }
 
         .small-heart {
             position: absolute;
-            color: #ff4d6d;
-            font-size: 20px;
+            font-size: 18px;
             pointer-events: none;
-            animation: fly 3.5s forwards linear;
+            animation: fly 3s forwards linear;
         }
         @keyframes fly {
             0% { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 1; }
-            100% { transform: translate(50vw, 50vh) scale(1.2); opacity: 0; }
+            100% { transform: translate(50vw, 50vh) scale(1.5); opacity: 0; }
         }
     </style>
 </head>
@@ -177,7 +166,7 @@
         <source src="the_mountain.mp3" type="audio/mpeg">
     </audio>
 
-    <div class="heart-container">
+    <div class="heart-container" id="container">
         <div class="glow-pulse" id="glow"></div>
         <div class="heart-box" id="heartBox">
             <div class="heart-shape pulse" id="mainHeart"></div>
@@ -185,8 +174,9 @@
     </div>
 
     <div id="final-message">
-        <h1 style="color: #1d1d1f;">كل عاممم وانتي بخير❤️</h1>
-        <p style="color: #424245;">
+        <h2 style="color: #1d1d1f; margin-bottom: 15px;">كل عام وانتي بخير❤️</h2>
+        <p style="color: #424245; line-height: 1.6; font-size: 15px;">
+          
     احبك يا جيداء الله يديم علاقتنا سنين واعوام وابي هل المرة اشكرك ما يمديك تمنعيني واككاكاا. شكرا على وجودك في حياتي لك اثر وفضل كبير ما انساه الله يقدرني اني ارده لك وترا يعيوني وجودك ازاح مرارة الحياة الله يسعدك ويوفقك في حياتك ويسهل امورك كلها ويزوجنا بعض. واخيرا يا جيداء خليك زي ما انتي لا تهتمين بكلام الناس وربي شخصيتك تدوب وخلتني اتعلق فيك يا حلوك ويديمك لي
         </p>
     </div>
@@ -208,10 +198,10 @@
         musicBtn.onclick = () => {
             if (bgMusic.paused) {
                 bgMusic.play();
-                musicBtn.innerText = "⏸ إيقاف الموسيقى";
+                musicBtn.innerText = "⏸ إيقاف";
             } else {
                 bgMusic.pause();
-                musicBtn.innerText = "🎵 تشغيل الموسيقى";
+                musicBtn.innerText = "🎵 تشغيل";
             }
         };
 
@@ -224,12 +214,15 @@
             h.style.setProperty('--sy', Math.random() * 100 + 'vh');
             h.style.left = '0'; h.style.top = '0';
             document.body.appendChild(h);
-            setTimeout(() => h.remove(), 3500);
+            setTimeout(() => h.remove(), 3000);
         }
-        setInterval(spawnHearts, 400);
+        setInterval(spawnHearts, 500);
 
         heartBox.onclick = function() {
-            if (bgMusic.paused) bgMusic.play();
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerText = "⏸ إيقاف";
+            }
             if(isDead) return;
             clicks++;
 
@@ -240,12 +233,12 @@
                 isDead = true;
                 mainHeart.classList.remove('pulse');
                 mainHeart.classList.add('explode');
-                glow.style.display = 'none'; // إخفاء الهالة عند الانفجار
+                glow.style.display = 'none';
                 
                 setTimeout(() => {
-                    heartBox.style.display = 'none';
+                    document.getElementById('container').style.display = 'none';
                     finalMessage.classList.add('show');
-                }, 800);
+                }, 600);
             }
         };
     </script>
